@@ -1,5 +1,5 @@
 ---
-source: demo/pawtrace/pawtrace-web/tests/components.rs
+source: pawtrace-web/tests/components.rs
 expression: example.pretty()
 ---
 <svg class="sparkline" role="img" aria-label="Refunds, last 7 days, flat" viewBox="0 0 120 32">

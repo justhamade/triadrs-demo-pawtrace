@@ -1,0 +1,109 @@
+name: check
+# Pull requests and manual runs, like triad-rs. Add `push` once CI minutes for it are agreed.
+on:
+  workflow_dispatch:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: write # actions/cache saves the cargo registry and target dir
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: triad
+          POSTGRES_PASSWORD: triad
+          POSTGRES_DB: triad
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U triad -d triad"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # action pin; toolchain input selects the compiler
+        with:
+          toolchain: stable
+          components: clippy, rustfmt
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: cargo-${{ hashFiles('**/Cargo.lock') }}
+      - run: scripts/check.sh
+        env:
+          TRIAD_TEST_DATABASE_URL: postgres://triad:triad@localhost:5432/triad
+
+  msrv:
+    # The declared rust-version (1.87, the same as triad-rs) must keep building.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # action pin; toolchain input selects the compiler
+        with:
+          toolchain: 1.87.0
+      # rust-toolchain.toml says `stable` and outranks `rustup default`, so pin it explicitly.
+      - run: rustc --version
+        env:
+          RUSTUP_TOOLCHAIN: "1.87.0"
+      - run: cargo test --workspace --locked
+        env:
+          RUSTUP_TOOLCHAIN: "1.87.0"
+
+  docker:
+    # No Docker daemon needed: compose config, hadolint and shellcheck.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install hadolint
+        run: |
+          sudo curl -fsSL -o /usr/local/bin/hadolint \
+            https://github.com/hadolint/hadolint/releases/download/v2.15.1/hadolint-Linux-x86_64
+          sudo chmod +x /usr/local/bin/hadolint
+      - run: cp docker/.env.example docker/.env && docker compose -f docker/docker-compose.yml config --quiet
+      - run: hadolint docker/Dockerfile
+      - run: shellcheck scripts/check.sh pawtrace-web/e2e/run.sh
+
+  e2e:
+    # The browser suite (Playwright + axe). Manual for now: it was never part of triad-rs CI.
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # action pin; toolchain input selects the compiler
+        with:
+          toolchain: stable
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: Install Playwright and Chromium
+        working-directory: pawtrace-web/e2e
+        # run.sh finds Playwright through NODE_PATH; axe-core comes from `npm ci` there.
+        run: |
+          npm ci --no-audit --no-fund
+          npm install -g playwright@1.65.2
+          npx --no-install playwright install --with-deps chromium
+      - run: |
+          export NODE_PATH="$(npm root -g)"
+          pawtrace-web/e2e/run.sh
+        env:
+          PAWTRACE_ARTIFACTS: ${{ runner.temp }}/pawtrace-artifacts
+      - name: Upload videos and screenshots
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pawtrace-e2e
+          path: ${{ runner.temp }}/pawtrace-artifacts
+          if-no-files-found: ignore
+          retention-days: 7

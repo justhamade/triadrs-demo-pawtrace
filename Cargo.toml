@@ -1,0 +1,38 @@
+[workspace]
+resolver = "3"
+members = ["pawtrace", "pawtrace-triad", "pawtrace-web"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.87"
+license = "MIT"
+repository = "https://github.com/justhamade/triadrs-demo-pawtrace"
+authors = ["triad-rs contributors"]
+
+# triad-rs comes from crates.io, the way any app built on it gets it. Bump these together when
+# a new triad-rs release ships (the crates are released as one version).
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1.0.157"
+schemars = "1"
+thiserror = "2"
+triad-core = { package = "triad-rs-core", version = "0.2.6" }
+triad-cli = { package = "triad-rs-cli", version = "0.2.6" }
+triad-runtime = { package = "triad-rs-runtime", version = "0.2.6" }
+triad-http = { package = "triad-rs-http", version = "0.2.6" }
+triad-web = { package = "triad-rs-web", version = "0.2.6" }
+triad-store-postgres = { package = "triad-rs-store-postgres", version = "0.2.6" }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+
+# Optimized, but with debug assertions on, so `/_triad`, the component gallery and the dev
+# notes stay in: for the demo image (docker/), never for production.
+[profile.demo]
+inherits = "release"
+debug-assertions = true

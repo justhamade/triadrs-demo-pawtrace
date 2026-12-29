@@ -1,4 +1,4 @@
-# Run from demo/pawtrace/docker/. `make help` lists targets.
+# Run from docker/. `make help` lists targets.
 COMPOSE ?= docker compose
 # psql inside the Postgres container, as the demo user, on the demo database.
 PSQL = $(COMPOSE) exec postgres sh -c 'psql -U "$$POSTGRES_USER" -d "$$POSTGRES_DB" "$$@"' psql

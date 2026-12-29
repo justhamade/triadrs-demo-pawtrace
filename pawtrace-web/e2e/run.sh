@@ -2,8 +2,8 @@
 # Browser tests: builds the server, starts it on a free port with a fresh seed, runs every
 # *.test.js under Playwright (Chromium) with axe, and stops the server.
 #
-#   demo/pawtrace/pawtrace-web/e2e/run.sh            # all
-#   demo/pawtrace/pawtrace-web/e2e/run.sh shop.test.js
+#   pawtrace-web/e2e/run.sh            # all
+#   pawtrace-web/e2e/run.sh shop.test.js
 #
 # Needs Node 22 and Playwright with Chromium (`npm i -g playwright && npx playwright install
 # chromium` if `node -e "require('playwright')"` fails). axe-core comes from `npm ci` here.
@@ -11,7 +11,7 @@
 # Videos and screenshots go to $PAWTRACE_ARTIFACTS (default: <tmp>/pawtrace-artifacts).
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
-root="$(cd "$here/../../../.." && pwd)"
+root="$(cd "$here/../.." && pwd)"
 cd "$root"
 cargo build -q -p pawtrace-web
 [ -d "$here/node_modules/axe-core" ] || (cd "$here" && npm ci --no-audit --no-fund)

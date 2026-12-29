@@ -1,8 +1,8 @@
 # syntax=docker/dockerfile:1
 # pawtrace-web: static musl binary on a distroless, non-root base.
 # Build from the repository root:
-#   docker build -f demo/pawtrace/docker/Dockerfile -t pawtrace-web .
-#   podman build --format docker -f demo/pawtrace/docker/Dockerfile -t pawtrace-web .
+#   docker build -f docker/Dockerfile -t pawtrace-web .
+#   podman build --format docker -f docker/Dockerfile -t pawtrace-web .
 #
 # PROFILE=demo (the default) keeps /_triad, the component gallery and the dev notes, which is
 # what a local demo wants. PROFILE=release drops them.

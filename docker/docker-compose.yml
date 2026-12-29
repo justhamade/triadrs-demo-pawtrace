@@ -28,8 +28,8 @@ services:
 
   app:
     build:
-      context: ../../..
-      dockerfile: demo/pawtrace/docker/Dockerfile
+      context: ..
+      dockerfile: docker/Dockerfile
       args:
         PROFILE: ${PROFILE:-demo}
     image: pawtrace-web:local

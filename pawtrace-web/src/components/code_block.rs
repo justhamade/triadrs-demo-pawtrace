@@ -53,7 +53,7 @@ pub fn component() -> Component<CodeBlockProps> {
             "decide",
             CodeBlockProps::new(
                 "Cart.AddItem decides",
-                "demo/pawtrace/pawtrace/src/cart.rs",
+                "pawtrace/src/cart.rs",
                 ".decide(|cart, input| {\n    open_only(cart)?;\n    if input.qty == 0 {\n        return Err(CartError::InvalidQuantity);\n    }\n    Ok(ItemAdded { sku: input.sku.clone(), qty: input.qty })\n})",
             ),
         )
@@ -61,7 +61,7 @@ pub fn component() -> Component<CodeBlockProps> {
             "process",
             CodeBlockProps::new(
                 "The stock process reacts",
-                "demo/pawtrace/pawtrace/src/processes.rs",
+                "pawtrace/src/processes.rs",
                 "// An item added to a cart asks the product to hold it.\n.on::<ItemAdded, _>(|e, ctx| {\n    vec![ctx.send_command::<Product, _>(e.sku.clone(), Reserve { cart_id: ctx.stream_id().to_owned(), qty: e.qty })]\n})",
             ),
         )

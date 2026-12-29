@@ -1,5 +1,5 @@
 ---
-source: demo/pawtrace/pawtrace-web/tests/components.rs
+source: pawtrace-web/tests/components.rs
 expression: example.pretty()
 ---
 <div class="theme-toggle" role="group" aria-label="Theme" data-signals="{_theme: 'system'}">

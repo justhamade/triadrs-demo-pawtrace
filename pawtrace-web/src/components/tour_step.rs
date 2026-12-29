@@ -85,7 +85,7 @@ pub fn component() -> Component<TourStepProps> {
                 stages: vec!["command".into(), "decide".into(), "log".into()],
                 code: vec![CodeBlockProps::new(
                     "Cart.AddItem decides",
-                    "demo/pawtrace/pawtrace/src/cart.rs",
+                    "pawtrace/src/cart.rs",
                     ".decide(|cart, input| {\n    open_only(cart)?;\n    Ok(ItemAdded { sku: input.sku.clone(), qty: input.qty })\n})",
                 )],
                 links: vec![("Try it on a product page".into(), "/products/SKU-1042".into())],

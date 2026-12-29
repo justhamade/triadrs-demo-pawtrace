@@ -1,5 +1,5 @@
 ---
-source: demo/pawtrace/pawtrace-web/tests/components.rs
+source: pawtrace-web/tests/components.rs
 expression: example.pretty()
 ---
 <figure class="code-block">
@@ -8,7 +8,7 @@ expression: example.pretty()
       Cart.AddItem decides
     </span>
     <code class="code-file">
-      demo/pawtrace/pawtrace/src/cart.rs
+      pawtrace/src/cart.rs
     </code>
   </figcaption>
   <pre class="code" tabindex="0" aria-label="Cart.AddItem decides">

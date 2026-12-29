@@ -1,0 +1,10 @@
+target
+**/target
+.git
+.env
+**/.env
+.triad
+**/node_modules
+# The image pins its own Rust; the repo's `channel = "stable"` file would make rustup
+# download a different toolchain inside the build.
+rust-toolchain.toml

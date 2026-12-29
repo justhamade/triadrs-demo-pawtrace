@@ -19,7 +19,7 @@ the database.
 ## Quick start
 
 ```sh
-cd demo/pawtrace/docker
+cd docker
 make up        # copies .env.example to .env once, builds the image, starts both services
 ```
 
@@ -58,7 +58,7 @@ milliseconds. If `curl` is fast and the browser is slow, look at the browser's c
   you are not using; a hidden tab gives its stream back until you show it again. In DevTools,
   Network, a waiting request shows a long "Stalled" or "Queueing" time and a short wait for
   the server. HTTP/2 lifts the limit; in production a TLS load balancer serves it (see
-  [infra.md](../../../docs/infra.md)).
+  [infra.md](https://github.com/justhamade/triad-rs/blob/main/docs/infra.md)).
 - **Podman on macOS.** After the Mac sleeps, the `applehv` VM can lag or its clock can drift,
   and every request slows down. `podman machine stop && podman machine start` fixes it. Check
   with the `curl` line above before and after.

@@ -1,5 +1,5 @@
 ---
-source: demo/pawtrace/pawtrace-web/tests/components.rs
+source: pawtrace-web/tests/components.rs
 expression: example.pretty()
 ---
 <section class="card" aria-labelledby="cash-h">

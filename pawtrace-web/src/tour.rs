@@ -79,57 +79,54 @@ fn tour_document(
 /// Every file the tour quotes: its path from the repository root, and its text.
 const SOURCES: &[(&str, &str)] = &[
     (
-        "demo/pawtrace/pawtrace/src/cart.rs",
+        "pawtrace/src/cart.rs",
         include_str!("../../pawtrace/src/cart.rs"),
     ),
     (
-        "demo/pawtrace/pawtrace/src/product.rs",
+        "pawtrace/src/product.rs",
         include_str!("../../pawtrace/src/product.rs"),
     ),
     (
-        "demo/pawtrace/pawtrace/src/payment.rs",
+        "pawtrace/src/payment.rs",
         include_str!("../../pawtrace/src/payment.rs"),
     ),
     (
-        "demo/pawtrace/pawtrace/src/purchase_order.rs",
+        "pawtrace/src/purchase_order.rs",
         include_str!("../../pawtrace/src/purchase_order.rs"),
     ),
     (
-        "demo/pawtrace/pawtrace/src/processes.rs",
+        "pawtrace/src/processes.rs",
         include_str!("../../pawtrace/src/processes.rs"),
     ),
     (
-        "demo/pawtrace/pawtrace/src/views/catalog.rs",
+        "pawtrace/src/views/catalog.rs",
         include_str!("../../pawtrace/src/views/catalog.rs"),
     ),
     (
-        "demo/pawtrace/pawtrace/src/views/order.rs",
+        "pawtrace/src/views/order.rs",
         include_str!("../../pawtrace/src/views/order.rs"),
     ),
     (
-        "demo/pawtrace/pawtrace/src/queries/catalog.rs",
+        "pawtrace/src/queries/catalog.rs",
         include_str!("../../pawtrace/src/queries/catalog.rs"),
     ),
     (
-        "demo/pawtrace/pawtrace/src/queries/dashboard.rs",
+        "pawtrace/src/queries/dashboard.rs",
         include_str!("../../pawtrace/src/queries/dashboard.rs"),
     ),
     (
-        "demo/pawtrace/pawtrace-web/src/shop/pages.rs",
+        "pawtrace-web/src/shop/pages.rs",
         include_str!("shop/pages.rs"),
     ),
     (
-        "demo/pawtrace/pawtrace-web/src/admin/overview.rs",
+        "pawtrace-web/src/admin/overview.rs",
         include_str!("admin/overview.rs"),
     ),
     (
-        "demo/pawtrace/pawtrace-web/src/admin/erp.rs",
+        "pawtrace-web/src/admin/erp.rs",
         include_str!("admin/erp.rs"),
     ),
-    (
-        "demo/pawtrace/pawtrace-web/src/driver.rs",
-        include_str!("driver.rs"),
-    ),
+    ("pawtrace-web/src/driver.rs", include_str!("driver.rs")),
 ];
 
 /// What a page shows in place of a region that is not marked. The tests make sure no page does.
@@ -673,10 +670,7 @@ mod tests {
                         "{}: region `{region}` is empty",
                         journey.slug
                     );
-                    assert!(
-                        block.file.starts_with("demo/pawtrace/"),
-                        "{region} has no file"
-                    );
+                    assert!(block.file.starts_with("pawtrace"), "{region} has no file");
                 }
             }
         }

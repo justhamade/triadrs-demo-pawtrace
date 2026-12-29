@@ -1,5 +1,5 @@
 ---
-source: demo/pawtrace/pawtrace-web/tests/components.rs
+source: pawtrace-web/tests/components.rs
 expression: example.pretty()
 ---
 <div class="alert toast tone-ok" role="status" data-signals:_gone="false" data-show="!$_gone">

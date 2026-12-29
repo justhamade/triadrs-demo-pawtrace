@@ -3,13 +3,19 @@
 Pawtrace is a pet shop and its back office, built on triad-rs. It is the framework's demo:
 the shop, the admin and the inspector at `/_triad` all run on one event log.
 
+It uses [triad-rs](https://github.com/justhamade/triad-rs) from crates.io, the way any app
+built on it would; the versions are in the root [`Cargo.toml`](Cargo.toml). It lived in the
+triad-rs repository at `demo/pawtrace` until 2026-12, and its history came along.
+`scripts/check.sh` runs fmt, clippy and the tests (set `TRIAD_TEST_DATABASE_URL` for the
+Postgres one); `pawtrace-web/e2e/run.sh` runs the browser suite.
+
 | Folder | What it is |
 |---|---|
 | [`pawtrace`](pawtrace) | The domain: 9 aggregates, 4 processes, projections and queries. Pure Rust, no IO |
 | [`pawtrace-triad`](pawtrace-triad) | The model binary, for `cargo triad -p pawtrace-triad describe` or `check` |
 | [`pawtrace-web`](pawtrace-web) | The web app: Maud pages, Datastar, the component gallery ([README](pawtrace-web/README.md)) |
 | [`docker`](docker) | A Dockerfile and Compose for the app and Postgres ([README](docker/README.md)) |
-| [`design`](design) | The design files the pages were built from. Their colours, type and spacing are the tokens in [design-tokens.md](../../docs/design-tokens.md) |
+| [`design`](design) | The design files the pages were built from. Their colours, type and spacing are the tokens in [design-tokens.md](https://github.com/justhamade/triad-rs/blob/main/docs/design-tokens.md) |
 
 ## Ways to run it
 
@@ -179,7 +185,7 @@ Things that differ from Docker:
   build the image yourself, pass `--format docker`:
 
   ```sh
-  podman build --format docker -f demo/pawtrace/docker/Dockerfile -t pawtrace-web .
+  podman build --format docker -f docker/Dockerfile -t pawtrace-web .
   ```
 
 - **Rootless works.** The ports are above 1024 and bound to `127.0.0.1`.
@@ -197,12 +203,12 @@ and CloudWatch Logs, and with a Docker socket it runs real task containers and a
 Postgres. Applying the AWS Terraform to Ministack would be a free rehearsal of a deploy, but
 no Terraform for Pawtrace exists yet.
 
-What exists today is [examples/local-ministack](../../examples/local-ministack), which runs
+What exists today is [examples/local-ministack](https://github.com/justhamade/triad-rs/tree/main/examples/local-ministack), which runs
 `bank-server`'s S3 and SQS calls against Ministack. Pawtrace uses neither.
 
 ## AWS with Terraform
 
-**Not built yet for Pawtrace.** [examples/aws-deploy](../../examples/aws-deploy) is Terraform
+**Not built yet for Pawtrace.** [examples/aws-deploy](https://github.com/justhamade/triad-rs/tree/main/examples/aws-deploy) is Terraform
 for `bank-server`: ECS Fargate behind a load balancer, RDS PostgreSQL, SQS and S3. It has
 never been applied to a real AWS account. It cannot run Pawtrace unchanged:
 
@@ -242,7 +248,7 @@ The gallery has 40 components in 34 files under `pawtrace-web/src/components/`: 
 `triad-rs-web` gained these while Pawtrace was built: gzip for pages, `WebApp::asset`,
 `QueryDecl::optional_param`, named views (`Feature::view`, `CommandForm::view` / `instance`,
 `live_view`, `view_frame`), unit enums as `<select>` fields
-([web.md](../../docs/web.md#more-than-one-view-of-an-aggregate)), and `triad_web::teach` for the
+([web.md](https://github.com/justhamade/triad-rs/blob/main/docs/web.md#more-than-one-view-of-an-aggregate)), and `triad_web::teach` for the
 tour.
 
 ## Ask the model
@@ -259,7 +265,7 @@ cargo triad -p pawtrace-triad query scenarios_for Order.Place
 
 ```sh
 cargo test -p pawtrace -p pawtrace-web            # domain, components, pages
-demo/pawtrace/pawtrace-web/e2e/run.sh            # the browser suite
+pawtrace-web/e2e/run.sh            # the browser suite
 ```
 
 With `TRIAD_TEST_DATABASE_URL` set, the Postgres test runs too. Details in

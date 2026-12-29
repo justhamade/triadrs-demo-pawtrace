@@ -11,6 +11,6 @@ fn committed_model_matches_the_code() {
     triad_core::assert_model_snapshot(
         &pawtrace::app().catalog(),
         &path,
-        "cargo run -q -p pawtrace-triad -- describe --json --no-locations > demo/pawtrace/pawtrace/triad.model.json",
+        "cargo run -q -p pawtrace-triad -- describe --json --no-locations > pawtrace/triad.model.json",
     );
 }
