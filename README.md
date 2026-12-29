@@ -15,7 +15,7 @@ Postgres one); `pawtrace-web/e2e/run.sh` runs the browser suite.
 | [`pawtrace-triad`](pawtrace-triad) | The model binary, for `cargo triad -p pawtrace-triad describe` or `check` |
 | [`pawtrace-web`](pawtrace-web) | The web app: Maud pages, Datastar, the component gallery ([README](pawtrace-web/README.md)) |
 | [`docker`](docker) | A Dockerfile and Compose for the app and Postgres ([README](docker/README.md)) |
-| [`design`](design) | The design files the pages were built from. Their colours, type and spacing are the tokens in [design-tokens.md](https://github.com/justhamade/triad-rs/blob/main/docs/design-tokens.md) |
+| [`design`](design) | The design files the pages were built from. Their colours, type and spacing are the tokens in [design-tokens.md](docs/design-tokens.md) |
 
 ## Ways to run it
 

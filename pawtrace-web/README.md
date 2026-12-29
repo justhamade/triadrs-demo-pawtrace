@@ -4,7 +4,7 @@ Pawtrace is a pet shop and its back office, built on `triad-rs-web`. Every page 
 the server with Maud, and the only JavaScript in the browser is Datastar. The domain lives in
 [`../pawtrace`](../pawtrace). What changed from the plan while it was built is in
 [As built](../README.md#as-built). The design tokens are in
-[design-tokens.md](https://github.com/justhamade/triad-rs/blob/main/docs/design-tokens.md), and the testing contract every page meets is in
+[design-tokens.md](../docs/design-tokens.md), and the testing contract every page meets is in
 [web.md](https://github.com/justhamade/triad-rs/blob/main/docs/web.md#testing-contract).
 
 ## Run it
@@ -87,7 +87,7 @@ cancels the order, releases the reserved stock and clears the cart.
   and `// endregion` and read with `include_str!` and `triad_web::teach`, never copied. Its tests
   fail if a named region is missing or empty, or if a marked region is not shown.
 - **Styles:** design tokens and the stylesheet are `assets/tokens.css` and `assets/app.css`
-  ([design-tokens.md](https://github.com/justhamade/triad-rs/blob/main/docs/design-tokens.md)).
+  ([design-tokens.md](../docs/design-tokens.md)).
   Fonts are self-hosted (`assets/fonts`), icons are inline SVG, and charts are SVG rendered on
   the server. The shop and the back office both have light and dark themes. Motion follows the
   design and sits behind `prefers-reduced-motion: no-preference`, so nothing moves when motion
